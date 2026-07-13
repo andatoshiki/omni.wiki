@@ -1,5 +1,7 @@
 ## 4: Configuration
 
+You can find the full configuration in [`config.yaml.example`](https://github.com/andatoshiki/omni/blob/master/config.yaml.example) at the root of this project.
+
 ### 4.1: Minimal configuration
 
 This example enables one DeepSeek model and one private Telegram user:
