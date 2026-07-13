@@ -47,33 +47,7 @@ sudo systemctl enable --now omni
 sudo systemctl status omni
 ```
 
-### 10.3: Docker deployment
-
-A prebuilt Docker image is published to GitHub Container Registry on every tagged release:
-
-```sh
-docker pull ghcr.io/andatoshiki/omni:latest
-```
-
-To build the image locally from the repository root:
-
-```sh
-docker build -t omni .
-```
-
-Run with a bind-mounted configuration:
-
-```sh
-docker run -d \
-  --name omni \
-  -v /opt/omni/config.yaml:/app/config.yaml \
-  -v /opt/omni/data:/app/data \
-  ghcr.io/andatoshiki/omni:latest
-```
-
-The image exposes no network ports. All communication is outbound to the Telegram Bot API and configured AI providers. Set `database.sqlite.path` to a path under `/app/data/` so the database persists across container restarts.
-
-### 10.4: Backup guidance
+### 10.3: Backup guidance
 
 - **SQLite:** Stop the bot or use a SQLite-aware backup method (`.backup` or `VACUUM INTO`) before copying an active database.
 - **MySQL / PostgreSQL:** Use the database server's native backup tooling (`mysqldump`, `pg_dump`) or your cloud provider's managed backup feature.

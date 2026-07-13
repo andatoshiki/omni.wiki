@@ -47,3 +47,31 @@ Use either flag to load a different configuration file:
 ```
 
 The process handles `SIGINT` and `SIGTERM`, stops Telegram polling, and closes the database before exiting.
+
+### 3.4: Docker installation
+
+Each version tag publishes an image to GitHub Container Registry. Pull a published version:
+
+```sh
+docker pull ghcr.io/andatoshiki/omni:<version>
+```
+
+A release tag such as `v1.2.3` publishes the `1.2.3`, `1.2`, `1`, and `v1.2.3` image tags. Use a concrete version tag for predictable deployments.
+
+Run Omni with bind-mounted configuration and data directories:
+
+```sh
+docker run -d \
+  --name omni \
+  -v /opt/omni/config.yaml:/app/config.yaml \
+  -v /opt/omni/data:/app/data \
+  ghcr.io/andatoshiki/omni:<version>
+```
+
+The image exposes no network ports. All communication is outbound to the Telegram Bot API and configured AI providers. Set `database.sqlite.path` to a path under `/app/data/` so the database persists across container restarts.
+
+To build the image locally from the repository root:
+
+```sh
+docker build -t omni .
+```
