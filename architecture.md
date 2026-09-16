@@ -58,6 +58,7 @@
 6. Resolve the active session (create a new one if the previous session timed out).
 7. Load the chat's selected model and recent session history.
 8. Prepare text or image content and enforce the context budget.
-9. Stream the provider response into Telegram.
-10. Persist the bounded history, session metadata, and any returned token usage.
-11. Trigger asynchronous session title generation when needed.
+9. Create a Telegram thinking preview before opening the provider stream: a rich draft in private chats or an expandable editable reply in groups and topics.
+10. Normalize provider output into separate reasoning and answer deltas. Reasoning updates only the temporary preview; the first answer delta irreversibly replaces it.
+11. Persist the final answer, bounded history, session metadata, and any returned token usage. Provider reasoning is not persisted.
+12. Trigger asynchronous session title generation when needed.

@@ -16,6 +16,8 @@ Legacy `conversations` rows are automatically migrated into the `sessions` table
 
 Conversation turns for the same session are serialized so concurrent updates cannot interleave their saved histories.
 
+Live reasoning previews are ephemeral Telegram presentation state. Omni stores only the final assistant answer in conversation history and summary transcripts; provider reasoning text is not written to the database or included in `/export`.
+
 ### 6.2: Memory export
 
 The `/export` command writes `memory_export.json` in the process working directory with file mode `0600`. The export includes each known chat ID, stored messages, and optional context.

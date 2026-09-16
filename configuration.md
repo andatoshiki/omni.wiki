@@ -154,10 +154,78 @@ Each enabled provider must expose at least one model.
 | `max_reply_tokens` | No | Model-specific reply limit; `0` inherits the global limit |
 | `max_context_tokens` | No | Model-specific context limit; `0` inherits the global limit |
 | `temperature` | No | Model-specific override; `0` to `2` generally and `0` to `1` for Anthropic |
+| `thinking` | No | Provider-neutral reasoning controls described below |
 
 The first model of the first enabled provider is the default. A selection made through `/model` is persisted per Telegram chat.
 
 Pricing values are informational. Omni uses them for `/usage` estimates and does not perform billing.
+
+#### 4.3.1: Thinking and reasoning controls
+
+Add an optional `thinking` block to a model when you want to control its reasoning mode or depth:
+
+```yaml
+models:
+  - name: deepseek-reasoner
+    thinking:
+      mode: enabled
+      effort: high
+```
+
+The available fields are:
+
+| Field | Values | Behavior |
+| --- | --- | --- |
+| `mode` | `auto`, `enabled`, `disabled` | Uses the provider default, explicitly enables reasoning, or explicitly disables it |
+| `effort` | `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` | Provider-specific reasoning depth; not every provider accepts every level |
+| `budget_tokens` | `-1`, `0`, or a positive integer | Provider-specific reasoning-token budget; positive values must be lower than the model's effective `max_reply_tokens` |
+
+`effort` and `budget_tokens` are mutually exclusive. Omitting the entire block preserves the provider's existing generation controls, while Omni still displays reasoning text or summaries that the provider exposes during ordinary interactive chat. Invalid or unsupported combinations stop configuration loading instead of being silently ignored.
+
+Provider behavior differs:
+
+| Provider | Supported configuration and preview behavior |
+| --- | --- |
+| DeepSeek | Supports `mode` and `effort`; `budget_tokens` is rejected. `minimal`/`low` map to `low`, `medium`/`high`/`xhigh` map to `high`, and `max` remains `max`. Streams provider `reasoning_content`. |
+| OpenAI | Chat Completions supports `reasoning_effort` but does not expose contentful reasoning summaries. Users see the neutral animated thinking status until answer text arrives. Active reasoning uses `max_completion_tokens` and omits temperature. |
+| Other OpenAI-compatible providers | Support the portable effort field when their endpoint implements `reasoning_effort`; exact model capability errors remain provider errors. `budget_tokens` is rejected. |
+| Anthropic | `mode: auto` uses adaptive thinking and may combine with `low`, `medium`, `high`, `xhigh`, or `max` effort. `mode: enabled` uses manual thinking and requires `budget_tokens` of at least `1024`. Thinking summaries are streamed; active thinking omits temperature. |
+| Google Gemini | Gemini 2.5 models use `budget_tokens`; Gemini 3 models use `minimal`, `low`, `medium`, or `high` effort. Gemini 3 does not accept `mode: disabled`. Omni requests and displays Gemini thought summaries. |
+| Amazon Bedrock | Configured thinking controls are currently limited to Claude model IDs and follow the Anthropic rules. Reasoning preview availability remains model-dependent. |
+| Cloudflare and Cohere | Explicit `thinking` blocks are rejected because their current Omni adapters do not expose portable reasoning controls. |
+
+Examples:
+
+```yaml
+# Anthropic adaptive thinking
+- name: claude-sonnet-4-6
+  temperature: 0.7
+  thinking:
+    mode: auto
+    effort: high
+
+# Anthropic manual thinking
+- name: claude-sonnet-4-6
+  max_reply_tokens: 8192
+  temperature: 0.7
+  thinking:
+    mode: enabled
+    budget_tokens: 4096
+
+# Gemini 2.5 token budget
+- name: gemini-2.5-flash
+  thinking:
+    mode: auto
+    budget_tokens: 1024
+
+# Gemini 3 effort level
+- name: gemini-3-flash-preview
+  thinking:
+    mode: enabled
+    effort: high
+```
+
+Thinking text is not a uniform artifact across APIs. DeepSeek exposes a reasoning stream, Anthropic and Gemini expose provider-generated summaries, and Bedrock behavior depends on the selected model. Omni only displays text explicitly returned by the configured provider; it does not manufacture a reasoning transcript.
 
 ### 4.4: Global configuration
 
