@@ -19,6 +19,6 @@
 
 The configured database backend stores session metadata, conversation history, model choices, and token usage. Routine structured logs omit prompt, response, and reasoning bodies but include identifiers, usernames, sizes, model names, timing, and token metrics.
 
-Provider reasoning text or summaries may be displayed temporarily to the Telegram chat while a response is generated. Omni HTML-escapes and bounds this content, then discards it when the answer begins. It is not stored in conversation history, summary transcripts, exports, or routine logs. In groups, remember that every participant who can view the topic can also view the temporary reasoning callout.
+Provider reasoning text or summaries may be displayed temporarily in the same expandable Telegram callout in private chats and groups while a response is generated. Omni HTML-escapes and bounds this content, then discards it when the answer begins. It is not stored in conversation history, summary transcripts, exports, or routine logs. In groups, remember that every participant who can view the chat can also view the temporary reasoning callout.
 
 Review storage, log retention, group membership, and export access according to the sensitivity of the conversations handled by your deployment.

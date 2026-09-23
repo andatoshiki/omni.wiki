@@ -187,7 +187,7 @@ Provider behavior differs:
 | Provider | Supported configuration and preview behavior |
 | --- | --- |
 | DeepSeek | Supports `mode` and `effort`; `budget_tokens` is rejected. `minimal`/`low` map to `low`, `medium`/`high`/`xhigh` map to `high`, and `max` remains `max`. Streams provider `reasoning_content`. |
-| OpenAI | Chat Completions supports `reasoning_effort` but does not expose contentful reasoning summaries. Users see the neutral animated thinking status until answer text arrives. Active reasoning uses `max_completion_tokens` and omits temperature. |
+| OpenAI | Chat Completions supports `reasoning_effort` but does not expose contentful reasoning summaries. Users see the neutral expandable thinking callout until answer text arrives. Active reasoning uses `max_completion_tokens` and omits temperature. |
 | Other OpenAI-compatible providers | Support the portable effort field when their endpoint implements `reasoning_effort`; exact model capability errors remain provider errors. `budget_tokens` is rejected. |
 | Anthropic | `mode: auto` uses adaptive thinking and may combine with `low`, `medium`, `high`, `xhigh`, or `max` effort. `mode: enabled` uses manual thinking and requires `budget_tokens` of at least `1024`. Thinking summaries are streamed; active thinking omits temperature. |
 | Google Gemini | Gemini 2.5 models use `budget_tokens`; Gemini 3 models use `minimal`, `low`, `medium`, or `high` effort. Gemini 3 does not accept `mode: disabled`. Omni requests and displays Gemini thought summaries. |

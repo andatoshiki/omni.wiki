@@ -22,7 +22,7 @@ Private conversations work like a normal direct message. In an allowed group, us
 - **Unsupported-media protection:** Reject audio and video requests when the selected adapter cannot send that media instead of silently discarding attachments.
 - **Per-chat model selection:** Use a two-column inline Telegram keyboard to choose a provider and model for each chat.
 - **Streaming responses:** Receive an immediate live preview while the model connects and generates, followed by the complete response with dedicated error recovery and configurable HTTP timeouts per provider.
-- **Reasoning previews:** Private chats use Telegram animated rich drafts, while groups and topics use expandable thinking callouts. Provider-exposed reasoning is replaced by the answer as soon as answer text begins.
+- **Reasoning previews:** Private chats and groups use the same expandable thinking callout. Provider-exposed reasoning is replaced by a live answer preview as soon as answer text begins.
 - **Persistent memory:** Store bounded conversation history in SQLite, MySQL, PostgreSQL, or MongoDB and restore it after a restart.
 - **Context management:** Estimate tokens, reserve reply space, and drop the oldest history when the request approaches a model's context limit.
 - **Usage tracking:** Record prompt, completion, and total token counts per user and chat.

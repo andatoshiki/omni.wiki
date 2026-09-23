@@ -87,23 +87,22 @@ Sessions are stored in the database alongside conversation history using the sam
 
 Omni acknowledges an ordinary AI request before opening the provider stream, so a slow connection or long time-to-first-token does not leave the chat silent.
 
-In a private chat, Omni uses Telegram's animated rich-message draft:
+Private chats and groups use the same editable preview:
 
-1. A native `Thinking…` draft appears immediately.
-2. Provider-exposed reasoning text or summaries update inside the animation.
-3. The draft is refreshed every 15 seconds so it remains visible during silent provider periods.
-4. The first non-whitespace answer token replaces the thinking block in the same draft.
-5. The completed answer is persisted as a rich message, replacing the ephemeral draft.
+1. An expandable `Thinking…` callout appears immediately.
+2. Provider-exposed reasoning text or summaries update inside the callout.
+3. The first non-whitespace answer token replaces the callout in the same message.
+4. The answer continues streaming live, then the completed response is rendered and persisted normally.
 
-If Telegram rejects rich drafts for a turn, Omni falls back to an ordinary editable preview without stopping model generation.
+Private-chat responses remain ordinary direct messages. Group responses reply to the triggering message, and forum messages preserve Telegram's incoming thread identifier. Preview updates are rate-limited to approximately one second in private chats and three seconds in groups.
 
-Groups and forum topics use a normal reply with an expandable `Thinking…` block because Telegram restricts animated rich drafts to private chats. The same message is edited into the answer when answer text begins, preserving the original topic and reply relationship. Preview updates are rate-limited to approximately one second in private chats and three seconds in groups.
+Only reasoning text explicitly returned by the provider can appear. OpenAI Chat Completions, for example, can accept an effort setting but does not provide a contentful reasoning stream, so its preview remains a neutral expandable `Thinking…` callout until the answer begins. Anthropic and Gemini previews are provider-generated summaries rather than raw internal reasoning.
 
-Only reasoning text explicitly returned by the provider can appear. OpenAI Chat Completions, for example, can accept an effort setting but does not provide a contentful reasoning stream, so its preview remains a neutral `Thinking…` animation until the answer begins. Anthropic and Gemini previews are provider-generated summaries rather than raw internal reasoning.
+Omni normalizes provider line endings and removes accidental whitespace around the complete answer. Internal paragraphs, lists, and code indentation are preserved. The same normalized text is used for Telegram delivery, conversation history, and summary transcripts.
 
 Responses longer than the preview budget are sent in UTF-8-safe chunks. Omni prefers paragraph, newline, and word boundaries when splitting text.
 
-Reasoning previews are HTML-escaped and size-bounded. They are temporary display state and are not added to conversation history, summary transcripts, exports, final answer text, or routine logs. A provider failure before answer text replaces the preview with an error; a failure after answer streaming begins preserves the partial answer with an interruption notice.
+Reasoning previews are HTML-escaped and size-bounded. They are temporary display state and are not added to conversation history, summary transcripts, exports, final answer text, or routine logs. A provider failure before answer text replaces the preview with an error; a failure after answer streaming begins preserves the normalized partial answer with an interruption notice.
 
 ### 5.8: Formatting behavior
 

@@ -55,8 +55,8 @@ Increase the applicable `max_context_tokens`, reduce `max_reply_tokens`, shorten
 
 ### 11.10: Thinking preview is missing or never shows details
 
-- Native animated drafts are private-chat-only. Groups and topics use an expandable normal message instead.
+- Private chats and groups use the same expandable editable `Thinking…` callout.
 - Some providers expose controls but no reasoning text. OpenAI Chat Completions therefore shows only the neutral `Thinking…` state before the answer.
 - Confirm the model's `thinking` block uses a supported mode, effort, or budget. Omni rejects structurally invalid combinations during startup; exact model capability errors may still come from the provider.
-- If a private rich draft request fails, Omni deliberately falls back to an ordinary editable message for that turn.
+- If Telegram rejects a preview send or edit, Omni preserves generation and still attempts to deliver the completed answer.
 - A provider connection timeout remains a real request failure. The immediate preview makes the wait visible but does not extend the configured provider `timeout`.
